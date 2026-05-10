@@ -1,5 +1,5 @@
 <<<<<<< HEAD
-# 🌿 Crop Disease Detection System
+# Crop Disease Detection System
 
 A full-stack MERN web application for AI-powered plant disease detection using Federated Learning. Built with React, Node.js, Express, MongoDB, and Flask (ML API).
 
@@ -9,31 +9,31 @@ A full-stack MERN web application for AI-powered plant disease detection using F
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
-- [Project Overview](#-project-overview)
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Prerequisites](#-prerequisites)
-- [Project Structure](#-project-structure)
-- [Installation Guide](#-installation-guide)
+- [Project Overview](#project-overview)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Prerequisites](#prerequisites)
+- [Project Structure](#project-structure)
+- [Installation Guide](#installation-guide)
   - [Step 1: Clone the Repository](#step-1-clone-the-repository)
   - [Step 2: Install Root Dependencies](#step-2-install-root-dependencies)
   - [Step 3: Setup Backend (Node.js + Express + MongoDB)](#step-3-setup-backend-nodejs--express--mongodb)
   - [Step 4: Setup ML Server (Flask)](#step-4-setup-ml-server-flask)
   - [Step 5: Setup Frontend (React)](#step-5-setup-frontend-react)
-- [Environment Variables](#-environment-variables)
-- [Running the Application](#-running-the-application)
-- [API Endpoints](#-api-endpoints)
-- [Database Collections](#-database-collections)
-- [Frontend Pages](#-frontend-pages)
-- [Troubleshooting](#-troubleshooting)
-- [Screenshots](#-screenshots)
-- [License](#-license)
+- [Environment Variables](#environment-variables)
+- [Running the Application](#running-the-application)
+- [API Endpoints](#api-endpoints)
+- [Database Collections](#database-collections)
+- [Frontend Pages](#frontend-pages)
+- [Troubleshooting](#troubleshooting)
+- [Screenshots](#screenshots)
+- [License](#license)
 
 ---
 
-## 🌱 Project Overview
+## Project Overview
 
 This is a **Full Stack Web Application** for crop disease detection. Farmers can upload photos of plant leaves, and the AI backend analyzes them to detect whether the plant is healthy or diseased.
 
@@ -54,15 +54,15 @@ This is a **Full Stack Web Application** for crop disease detection. Farmers can
 
 ---
 
-## ✨ Features
+## Features
 
 ### Frontend (React)
-- 📸 **Image Upload** - Drag & drop or click to upload leaf images
-- 📊 **Dashboard** - Real-time statistics and analytics
-- 📈 **FL Dashboard** - Federated Learning training progress charts
-- 🏆 **Model Comparison** - Compare different AI models
-- 📋 **History** - View past predictions with pagination
-- 🌐 **Responsive Design** - Works on desktop and mobile
+- **Image Upload** - Drag & drop or click to upload leaf images
+- **Dashboard** - Real-time statistics and analytics
+- **FL Dashboard** - Federated Learning training progress charts
+- **Model Comparison** - Compare different AI models
+- **History** - View past predictions with pagination
+- **Responsive Design** - Works on desktop and mobile
 
 ### Backend (Node.js + Express)
 - RESTful API with 12+ endpoints
@@ -83,7 +83,7 @@ This is a **Full Stack Web Application** for crop disease detection. Farmers can
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 ### Frontend
 - **React 18** - UI Library
@@ -115,25 +115,25 @@ This is a **Full Stack Web Application** for crop disease detection. Farmers can
 
 ---
 
-## 📌 Prerequisites
+## Prerequisites
 
 Before starting, make sure you have:
 
 | Software | Version | Required |
 |----------|---------|----------|
-| Node.js | 18.x or higher | ✅ |
-| npm | 9.x or higher | ✅ |
-| Python | 3.10 or higher | ✅ |
-| pip | 23.x or higher | ✅ |
-| MongoDB | 6.0 or higher | ✅ |
-| Git | 2.x or higher | ✅ |
+| Node.js | 18.x or higher | Yes |
+| npm | 9.x or higher | Yes |
+| Python | 3.10 or higher | Yes |
+| pip | 23.x or higher | Yes |
+| MongoDB | 6.0 or higher | Yes |
+| Git | 2.x or higher | Yes |
 
 ### Optional (for cloud database)
 - MongoDB Atlas account (for cloud storage)
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 crop-disease-detection/
@@ -209,7 +209,7 @@ crop-disease-detection/
 
 ---
 
-## 🔧 Installation Guide
+## Installation Guide
 
 ### Step 1: Clone the Repository
 
@@ -328,7 +328,7 @@ npx tailwindcss init -p
 
 ---
 
-## 📝 Environment Variables
+## Environment Variables
 
 ### Server (`.env`)
 
@@ -361,7 +361,7 @@ VITE_API_URL=http://localhost:5000/api
 
 ---
 
-## 🚀 Running the Application
+## Running the Application
 
 ### Start MongoDB (Local)
 
@@ -422,7 +422,7 @@ The frontend will start on `http://localhost:5173` (Vite default)
 
 ---
 
-## 🌐 API Endpoints
+## API Endpoints
 
 ### Base URL: `http://localhost:5000/api`
 
@@ -469,7 +469,7 @@ The frontend will start on `http://localhost:5173` (Vite default)
 
 ---
 
-## 🗄 Database Collections
+## Database Collections
 
 ### 1. `predictions`
 
@@ -542,7 +542,7 @@ The frontend will start on `http://localhost:5173` (Vite default)
 
 ---
 
-## 📄 Frontend Pages
+## Frontend Pages
 
 | Route | Page | Description |
 |-------|------|-------------|
@@ -555,7 +555,7 @@ The frontend will start on `http://localhost:5173` (Vite default)
 
 ---
 
-## ❓ Troubleshooting
+## Troubleshooting
 
 ### Common Issues
 
@@ -613,12 +613,12 @@ npm install
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 ### Home Page
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  🌿 Crop Disease Detection System                          │
+│  Crop Disease Detection System                             │
 │  "AI-powered plant disease detection using                 │
 │   Federated Learning"                                      │
 │                                                             │
@@ -629,7 +629,7 @@ npm install
 │  └─────────┘ └─────────┘ └─────────┘ └─────────┘          │
 │                                                             │
 │  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐       │
-│  │ 📸 Scan      │ │ 📊 FL        │ │ 🔍 Compare  │       │
+│  │ Scan         │ │ FL           │ │ Compare     │       │
 │  │ a Leaf       │ │ Dashboard    │ │ Models       │       │
 │  └──────────────┘ └──────────────┘ └──────────────┘       │
 └─────────────────────────────────────────────────────────────┘
@@ -640,31 +640,31 @@ npm install
 ┌─────────────────────────────────────────────────────────────┐
 │  ┌─────────────────────┐    ┌──────────────────────────┐  │
 │  │                     │    │  RESULT                  │  │
-│  │   Drop image       │    │  ⚠️ DISEASE DETECTED     │  │
+│  │   Drop image       │    │  DISEASE DETECTED        │  │
 │  │   here or          │    │                          │  │
 │  │   browse           │    │  Tomato Early Blight     │  │
 │  │                     │    │  ████████████░░ 94.2%    │  │
-│  │  [🔍 Detect]       │    │  Speed: 45ms             │  │
+│  │  [Detect]           │    │  Speed: 45ms             │  │
 │  └─────────────────────┘    └──────────────────────────┘  │
 └─────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License.
 
 ---
 
-## 👥 Authors
+## Authors
 
 - **Student A** - Flask ML API, Model Comparison, About Page
 - **Student B** - Express Backend, MongoDB, React Main Pages
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - PlantVillage Dataset
 - TensorFlow/PyTorch Community
@@ -673,7 +673,7 @@ This project is licensed under the MIT License.
 
 ---
 
-## 📞 Support
+## Support
 
 If you encounter any issues, please:
 
@@ -683,9 +683,9 @@ If you encounter any issues, please:
 
 ---
 
-**Happy Farming! 🌾🚜**
+**Happy Farming!**
 
-Made with ❤️ for farmers worldwide
+Made with care for farmers worldwide
 =======
 # CropGuard
 CropGuard is a website where farmers can check the severity of leaf with the help of AI models.
