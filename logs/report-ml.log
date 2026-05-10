@@ -1,0 +1,4 @@
+
+> crop-guard-ai@0.0.0 ml
+> ml-server\venv\Scripts\python.exe ml-server\run_ml_service.py
+

@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Final Project Report</title>
+    <style>
+      :root {
+        --ink: #0f172a;
+        --muted: #475569;
+        --line: #dbe4ee;
+        --soft: #f8fafc;
+        --accent: #166534;
+        --accent-soft: #e8f5ea;
+        --blue-soft: #eef5ff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      @page {
+        size: A4;
+        margin: 22mm 16mm 20mm 16mm;
+      }
+
+      html {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 11pt;
+        line-height: 1.6;
+        background: #ffffff;
+      }
+
+      main {
+        width: 100%;
+      }
+
+      .cover-page,
+      .toc-page {
+        page-break-after: always;
+      }
+
+      .cover-page {
+        min-height: 250mm;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        justify-content: center;
+        padding: 16mm 8mm;
+      }
+
+      .cover-band {
+        width: 140px;
+        height: 10px;
+        background: linear-gradient(90deg, #166534, #22c55e);
+        border-radius: 999px;
+      }
+
+      .cover-kicker {
+        margin: 0;
+        color: #166534;
+        font-size: 13pt;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .cover-title {
+        margin: 0;
+        font-size: 28pt;
+        line-height: 1.2;
+      }
+
+      .cover-subtitle {
+        margin: 0;
+        max-width: 90%;
+        color: var(--muted);
+        font-size: 13pt;
+      }
+
+      .cover-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .info-card,
+      .basis-card {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px 18px;
+        background: var(--soft);
+      }
+
+      .basis-card {
+        background: linear-gradient(180deg, #ffffff, var(--blue-soft));
+      }
+
+      .info-card h3,
+      .basis-card h3 {
+        margin: 0 0 10px;
+        font-size: 12pt;
+      }
+
+      .info-card p {
+        margin: 6px 0;
+      }
+
+      .basis-card ul {
+        margin: 8px 0 0 18px;
+        padding: 0;
+      }
+
+      .toc-page h2 {
+        margin-top: 0;
+        border: 0;
+        padding-top: 0;
+      }
+
+      .toc-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .toc-item {
+        display: flex;
+        gap: 10px;
+        color: var(--ink);
+        text-decoration: none;
+        padding: 7px 10px;
+        border-bottom: 1px dashed var(--line);
+      }
+
+      .toc-level-3 {
+        padding-left: 26px;
+        color: var(--muted);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: var(--ink);
+        line-height: 1.25;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 24pt;
+      }
+
+      h2 {
+        margin-top: 24px;
+        padding-top: 6px;
+        font-size: 18pt;
+        border-top: 2px solid #cfe4d4;
+        page-break-before: always;
+      }
+
+      h2:first-of-type {
+        page-break-before: auto;
+      }
+
+      h3 {
+        margin-top: 18px;
+        margin-bottom: 8px;
+        font-size: 13.5pt;
+        color: #14532d;
+      }
+
+      h4 {
+        margin-top: 14px;
+        margin-bottom: 6px;
+        font-size: 12pt;
+      }
+
+      p,
+      li,
+      blockquote {
+        orphans: 3;
+        widows: 3;
+      }
+
+      p {
+        margin: 10px 0;
+      }
+
+      ul,
+      ol {
+        margin: 10px 0 10px 20px;
+        padding: 0;
+      }
+
+      li + li {
+        margin-top: 4px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0 18px;
+        font-size: 10pt;
+      }
+
+      thead {
+        background: var(--accent-soft);
+      }
+
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      blockquote {
+        margin: 14px 0;
+        padding: 10px 14px;
+        background: #f6fbf7;
+        border-left: 4px solid #22c55e;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        margin: 14px auto 6px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        page-break-inside: avoid;
+      }
+
+      .figure-caption {
+        margin-top: 0;
+        margin-bottom: 18px;
+        color: var(--muted);
+        font-size: 9.8pt;
+        text-align: center;
+      }
+
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 22px 0;
+      }
+
+      code {
+        padding: 1px 4px;
+        border-radius: 5px;
+        background: #f1f5f9;
+        font-size: 0.95em;
+      }
+
+      .report-body {
+        counter-reset: figure;
+      }
+
+      .report-body > h2:first-child {
+        margin-top: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      
+    <section class="cover-page">
+      <div class="cover-band"></div>
+      <p class="cover-kicker">Final Year Project Report</p>
+      <h1 class="cover-title">Crop Guard: Hybrid Vision Transformer and Capsule Network Based Plant Disease Detection with MERN Deployment</h1>
+      <p class="cover-subtitle">
+        Deep-learning notebook, saved model, and deployed MERN application report
+      </p>
+
+      <div class="cover-grid">
+        <div class="info-card">
+          <h3>Student Details</h3>
+          <p><strong>Name:</strong> `[Enter Student Name]`</p>
+          <p><strong>Register No.:</strong> `[Enter Register Number]`</p>
+          <p><strong>Course / Department:</strong> `[Enter Course or Department]`</p>
+        </div>
+        <div class="info-card">
+          <h3>Submission Details</h3>
+          <p><strong>Institution:</strong> `[Enter College / University Name]`</p>
+          <p><strong>Submitted To:</strong> `[Enter Professor Name]`</p>
+          <p><strong>Date:</strong> April 2026</p>
+        </div>
+      </div>
+
+      <div class="basis-card">
+        <h3>Project Basis Used for This Report</h3>
+        <ul>
+          <li>Deep-learning notebook: `C:\Users\adars\Documents\DL\newcrops_withPred.ipynb`</li><li>Saved model file: `C:\Users\adars\Documents\DL\plant_disease_model.pth`</li><li>Deployed project workspace: `F:\Dataset\modern-mern-crop-diagnosis`</li>
+        </ul>
+      </div>
+    </section>
+  
+      
+    <section class="toc-page">
+      <h2>Table of Contents</h2>
+      <div class="toc-list">
+        
+              <a class="toc-item toc-level-2" href="#1-abstract">
+                <span>1. Abstract</span>
+              </a>
+            
+              <a class="toc-item toc-level-2" href="#2-introduction">
+                <span>2. Introduction</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#21-background">
+                <span>2.1 Background</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#22-problem-statement">
+                <span>2.2 Problem Statement</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#23-objectives">
+                <span>2.3 Objectives</span>
+              </a>
+            
+              <a class="toc-item toc-level-2" href="#3-dataset-description">
+                <span>3. Dataset Description</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#31-dataset-source">
+                <span>3.1 Dataset Source</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#32-dataset-characteristics-used-in-the-notebook-run">
+                <span>3.2 Dataset Characteristics Used in the Notebook Run</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#33-crop-categories">
+                <span>3.3 Crop Categories</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#34-disease-coverage">
+                <span>3.4 Disease Coverage</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#35-important-experimental-note">
+                <span>3.5 Important Experimental Note</span>
+              </a>
+            
+              <a class="toc-item toc-level-2" href="#4-data-preprocessing">
+                <span>4. Data Preprocessing</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#41-image-preparation">
+                <span>4.1 Image Preparation</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#42-dataset-loading">
+                <span>4.2 Dataset Loading</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#43-data-splitting">
+                <span>4.3 Data Splitting</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#44-dataloader-configuration">
+                <span>4.4 DataLoader Configuration</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#45-device-selection">
+                <span>4.5 Device Selection</span>
+              </a>
+            
+              <a class="toc-item toc-level-2" href="#5-methodology">
+                <span>5. Methodology</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#51-algorithm-1-vision-transformer-vit">
+                <span>5.1 Algorithm 1: Vision Transformer (ViT)</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#52-intermediate-refinement-custom-transformer-encoder">
+                <span>5.2 Intermediate Refinement: Custom Transformer Encoder</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#53-algorithm-2-capsule-network-capsnet">
+                <span>5.3 Algorithm 2: Capsule Network (CapsNet)</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#54-proposed-hybrid-architecture">
+                <span>5.4 Proposed Hybrid Architecture</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#55-federated-learning-note">
+                <span>5.5 Federated Learning Note</span>
+              </a>
+            
+              <a class="toc-item toc-level-2" href="#6-implementation-details">
+                <span>6. Implementation Details</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#61-training-environment-from-the-notebook">
+                <span>6.1 Training Environment From the Notebook</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#62-deployed-application-stack">
+                <span>6.2 Deployed Application Stack</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#63-system-architecture">
+                <span>6.3 System Architecture</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#64-hyperparameters-and-model-settings">
+                <span>6.4 Hyperparameters and Model Settings</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#65-saved-model-details">
+                <span>6.5 Saved Model Details</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#66-authentication-and-data-storage">
+                <span>6.6 Authentication and Data Storage</span>
+              </a>
+            
+              <a class="toc-item toc-level-2" href="#7-results-and-evaluation">
+                <span>7. Results and Evaluation</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#71-training-results-from-notebook-execution">
+                <span>7.1 Training Results From Notebook Execution</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#72-stage-1-results">
+                <span>7.2 Stage 1 Results</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#73-stage-2-results">
+                <span>7.3 Stage 2 Results</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#74-training-graphs">
+                <span>7.4 Training Graphs</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#75-confusion-matrix-evaluation">
+                <span>7.5 Confusion Matrix Evaluation</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#76-interpretation-of-confusion-matrix">
+                <span>7.6 Interpretation of Confusion Matrix</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#77-sample-prediction-in-the-notebook">
+                <span>7.7 Sample Prediction in the Notebook</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#78-deployed-web-app-prediction-result">
+                <span>7.8 Deployed Web-App Prediction Result</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#79-inference-runtime">
+                <span>7.9 Inference Runtime</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#710-key-findings-from-evaluation">
+                <span>7.10 Key Findings From Evaluation</span>
+              </a>
+            
+              <a class="toc-item toc-level-2" href="#8-comparative-analysis">
+                <span>8. Comparative Analysis</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#81-comparison-between-vit-and-capsule-network">
+                <span>8.1 Comparison Between ViT and Capsule Network</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#82-why-the-hybrid-model-was-chosen">
+                <span>8.2 Why the Hybrid Model Was Chosen</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#83-practical-comparative-insight">
+                <span>8.3 Practical Comparative Insight</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#84-limitation-of-the-comparison">
+                <span>8.4 Limitation of the Comparison</span>
+              </a>
+            
+              <a class="toc-item toc-level-2" href="#9-application-snapshots">
+                <span>9. Application Snapshots</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#91-farmer-registration-page">
+                <span>9.1 Farmer Registration Page</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#92-farmer-login-page">
+                <span>9.2 Farmer Login Page</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#93-dashboard-page">
+                <span>9.3 Dashboard Page</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#94-model-information-page">
+                <span>9.4 Model Information Page</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#95-prediction-result-page">
+                <span>9.5 Prediction Result Page</span>
+              </a>
+            
+              <a class="toc-item toc-level-3" href="#96-prediction-history-page">
+                <span>9.6 Prediction History Page</span>
+              </a>
+            
+              <a class="toc-item toc-level-2" href="#10-conclusion">
+                <span>10. Conclusion</span>
+              </a>
+            
+              <a class="toc-item toc-level-2" href="#11-future-work">
+                <span>11. Future Work</span>
+              </a>
+            
+              <a class="toc-item toc-level-2" href="#12-references">
+                <span>12. References</span>
+              </a>
+            
+              <a class="toc-item toc-level-2" href="#13-report-notes">
+                <span>13. Report Notes</span>
+              </a>
+            
+      </div>
+    </section>
+  
+      <section class="report-body">
+        <h2 id="1-abstract">1. Abstract</h2><p>Crop diseases reduce agricultural productivity, lower crop quality, and create financial loss for farmers. Manual disease identification is time-consuming and often depends on expert knowledge that may not always be available in time. This project addresses that problem by building a deep-learning-based plant disease detection system and deploying it through a farmer-friendly full-stack web application called <strong>Crop Guard</strong>.</p>
+<p>The core deep-learning model is derived from the notebook <code>newcrops_withPred.ipynb</code>, which combines a <strong>Vision Transformer (ViT) backbone</strong>, a <strong>custom Transformer encoder</strong>, and a <strong>Capsule Network classifier</strong> to form a hybrid architecture for plant disease recognition. The notebook experiment uses the PlantVillage dataset, resizes all images to <code>224 x 224</code>, and trains the model with PyTorch on GPU. During notebook execution, the system reached a <strong>best tracked validation accuracy of 96.23%</strong>, while the first 5-epoch training stage ended at <strong>96.18% validation accuracy</strong>. The model was then integrated into a real deployed application using a <strong>React frontend</strong>, <strong>Node.js/Express backend</strong>, <strong>MongoDB database</strong>, and a <strong>Flask-based ML inference API</strong>.</p>
+<p>The final deployed system allows farmers to register, log in, upload crop leaf images, receive disease predictions with confidence scores and top-3 alternatives, and store prediction history in MongoDB. In live testing, the deployed system correctly identified the sample leaf as <strong>Cherry (including sour) - Powdery mildew</strong> with <strong>99.81% confidence</strong>, closely matching the notebook output of <strong>99.90%</strong>. The project demonstrates that hybrid transformer-capsule architectures can be effectively deployed in a practical agricultural decision-support application.</p>
+<hr>
+<h2 id="2-introduction">2. Introduction</h2><h3 id="21-background">2.1 Background</h3><p>Plant diseases are a major challenge in agriculture because they directly affect yield, product quality, and the economic stability of farmers. In many cases, disease symptoms appear on leaves before they become severe, which makes image-based diagnosis a useful early detection strategy. Traditional approaches rely on visual inspection by agricultural experts, but this is not always scalable, fast, or accessible.</p>
+<p>Recent progress in deep learning and computer vision has made automated disease recognition possible using leaf images. Convolutional neural networks have been widely used for this purpose, but transformer-based models and capsule-based models provide additional benefits such as better global feature extraction and stronger representation of part-whole relationships. This project explores those advantages by combining transformer and capsule ideas into a single hybrid model.</p>
+<h3 id="22-problem-statement">2.2 Problem Statement</h3><p>The problem addressed in this project is:</p>
+<blockquote>
+<p>How can a real web-based system accurately detect plant leaf diseases from uploaded images and provide farmers with fast, stored, and interpretable predictions?</p>
+</blockquote>
+<h3 id="23-objectives">2.3 Objectives</h3><p>The main objectives of the project are:</p>
+<ul>
+<li>To build a plant disease detection model using the deep-learning workflow defined in <code>newcrops_withPred.ipynb</code>.</li>
+<li>To use the PlantVillage dataset for multi-class disease classification.</li>
+<li>To study and combine two important algorithms: <strong>Vision Transformer</strong> and <strong>Capsule Network</strong>.</li>
+<li>To integrate the saved model into a real MERN-based web application.</li>
+<li>To store user accounts, sessions, uploaded images, and prediction history in MongoDB.</li>
+<li>To provide a usable farmer-facing system with registration, login, prediction, history, and model information pages.</li>
+</ul>
+<hr>
+<h2 id="3-dataset-description">3. Dataset Description</h2><h3 id="31-dataset-source">3.1 Dataset Source</h3><p>The notebook uses the <strong>PlantVillage</strong> dataset through a Kaggle dataset bundle:</p>
+<ul>
+<li>Kaggle dataset path detected in the notebook: <code>/kaggle/input/datasets/mohitsingh1804/plantvillage/PlantVillage/val</code></li>
+<li>Deep-learning notebook source: <code>newcrops_withPred.ipynb</code></li>
+</ul>
+<h3 id="32-dataset-characteristics-used-in-the-notebook-run">3.2 Dataset Characteristics Used in the Notebook Run</h3><p>The notebook execution logs show the following:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dataset used in notebook run</td>
+<td align="right">PlantVillage</td>
+</tr>
+<tr>
+<td>Folder detected by notebook</td>
+<td align="right"><code>PlantVillage/val</code></td>
+</tr>
+<tr>
+<td>Total classes loaded</td>
+<td align="right">38</td>
+</tr>
+<tr>
+<td>Total images loaded</td>
+<td align="right">10,861</td>
+</tr>
+<tr>
+<td>Crop species represented</td>
+<td align="right">14</td>
+</tr>
+<tr>
+<td>Input image size</td>
+<td align="right"><code>224 x 224</code></td>
+</tr>
+<tr>
+<td>Internal train split</td>
+<td align="right">8,688 images</td>
+</tr>
+<tr>
+<td>Internal validation split</td>
+<td align="right">2,173 images</td>
+</tr>
+</tbody></table>
+<h3 id="33-crop-categories">3.3 Crop Categories</h3><p>The deployed model covers 14 crop groups:</p>
+<ul>
+<li>Apple</li>
+<li>Blueberry</li>
+<li>Cherry (including sour)</li>
+<li>Corn (maize)</li>
+<li>Grape</li>
+<li>Orange</li>
+<li>Peach</li>
+<li>Pepper, bell</li>
+<li>Potato</li>
+<li>Raspberry</li>
+<li>Soybean</li>
+<li>Squash</li>
+<li>Strawberry</li>
+<li>Tomato</li>
+</ul>
+<h3 id="34-disease-coverage">3.4 Disease Coverage</h3><p>The complete label space contains <strong>38 classes</strong>, including both healthy and diseased leaves. Example disease classes include:</p>
+<ul>
+<li>Apple scab</li>
+<li>Black rot</li>
+<li>Cedar apple rust</li>
+<li>Powdery mildew</li>
+<li>Early blight</li>
+<li>Late blight</li>
+<li>Leaf mold</li>
+<li>Septoria leaf spot</li>
+<li>Yellow leaf curl virus</li>
+<li>Healthy leaf classes for multiple crops</li>
+</ul>
+<h3 id="35-important-experimental-note">3.5 Important Experimental Note</h3><p>The notebook dynamically detected the <code>PlantVillage/val</code> directory and then performed its own <code>80/20</code> random split for training and validation. Therefore, this report reflects the <strong>exact setup used in the provided notebook</strong>, not a separately reconstructed train/validation directory arrangement.</p>
+<hr>
+<h2 id="4-data-preprocessing">4. Data Preprocessing</h2><p>The preprocessing pipeline implemented in the notebook is simple and reproducible.</p>
+<h3 id="41-image-preparation">4.1 Image Preparation</h3><p>Each image is preprocessed using:</p>
+<ul>
+<li><code>Resize((224, 224))</code></li>
+<li><code>ToTensor()</code></li>
+</ul>
+<p>No explicit normalization or data augmentation steps were applied in the provided notebook. This makes the pipeline straightforward, but it also leaves room for future improvement.</p>
+<h3 id="42-dataset-loading">4.2 Dataset Loading</h3><p>The dataset is loaded using:</p>
+<ul>
+<li><code>torchvision.datasets.ImageFolder</code></li>
+</ul>
+<p>This automatically maps folder names to class labels.</p>
+<h3 id="43-data-splitting">4.3 Data Splitting</h3><p>The notebook performs:</p>
+<ul>
+<li><code>80%</code> training split</li>
+<li><code>20%</code> validation split</li>
+</ul>
+<p>using <code>random_split</code>.</p>
+<h3 id="44-dataloader-configuration">4.4 DataLoader Configuration</h3><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Batch size</td>
+<td align="right">32</td>
+</tr>
+<tr>
+<td>Shuffle</td>
+<td align="right"><code>True</code> for training, <code>False</code> for validation</td>
+</tr>
+<tr>
+<td>Workers</td>
+<td align="right">2</td>
+</tr>
+</tbody></table>
+<h3 id="45-device-selection">4.5 Device Selection</h3><p>The notebook selected:</p>
+<ul>
+<li><code>cuda</code></li>
+</ul>
+<p>This indicates that the training run was executed on GPU in the Kaggle environment.</p>
+<hr>
+<h2 id="5-methodology">5. Methodology</h2><p>The project is centered around a <strong>hybrid model</strong>. However, the two main algorithms that define the core methodology are:</p>
+<ul>
+<li><strong>Algorithm 1: Vision Transformer (ViT)</strong></li>
+<li><strong>Algorithm 2: Capsule Network (CapsNet)</strong></li>
+</ul>
+<p>Between them, a custom Transformer encoder is used as a feature-refinement stage.</p>
+<p><img src="report-assets/hybrid-model-pipeline.png" alt="Hybrid model pipeline"></p>
+<p class="figure-caption">Figure 1. Hybrid deep-learning pipeline used in the project, extracted from the notebook design and mapped to the deployed inference service.</p>
+<h3 id="51-algorithm-1-vision-transformer-vit">5.1 Algorithm 1: Vision Transformer (ViT)</h3><p>The notebook uses a pretrained ViT backbone:</p>
+<ul>
+<li>Model family: <code>vit_base_patch16_224</code></li>
+<li>Library: <code>timm</code></li>
+</ul>
+<p>The ViT is responsible for extracting high-level global visual features from the leaf image. Unlike traditional CNNs that focus mainly on local receptive fields, the transformer backbone can capture long-range relationships across image patches. This is useful in plant disease detection because disease patterns often involve global color variation, distributed lesions, and texture changes across the whole leaf.</p>
+<p>In the notebook, the classification head of the pretrained ViT is removed and replaced with:</p>
+<ul>
+<li><code>nn.Identity()</code></li>
+</ul>
+<p>This allows the ViT to act as a pure feature extractor. The output feature vector is then passed to the next stage.</p>
+<h3 id="52-intermediate-refinement-custom-transformer-encoder">5.2 Intermediate Refinement: Custom Transformer Encoder</h3><p>After ViT feature extraction, the notebook introduces a custom transformer encoder:</p>
+<ul>
+<li><code>d_model = 768</code></li>
+<li><code>nhead = 8</code></li>
+<li><code>num_layers = 2</code></li>
+<li><code>batch_first = True</code></li>
+</ul>
+<p>This block refines the feature representation before classification. Since the notebook passes the ViT output as a single sequence token after unsqueezing, the custom encoder acts as a learnable refinement block over the extracted representation.</p>
+<h3 id="53-algorithm-2-capsule-network-capsnet">5.3 Algorithm 2: Capsule Network (CapsNet)</h3><p>The second main algorithm is the Capsule Network stage, implemented using:</p>
+<ul>
+<li><code>PrimaryCaps</code></li>
+<li><code>ClassCaps</code></li>
+</ul>
+<p>The purpose of this stage is to map feature vectors into capsule representations that preserve more structural information than a plain fully connected classifier. The notebook design uses:</p>
+<ul>
+<li><code>32</code> primary capsules</li>
+<li><code>8</code> dimensions per capsule</li>
+<li><code>38</code> class capsules for final disease classes</li>
+</ul>
+<p>The final class score is derived from the norm of the class capsule vectors.</p>
+<h3 id="54-proposed-hybrid-architecture">5.4 Proposed Hybrid Architecture</h3><p>The final deep-learning model implemented in the notebook is:</p>
+<p><strong>ViT Backbone -&gt; Custom Transformer -&gt; PrimaryCaps -&gt; ClassCaps</strong></p>
+<p>This design attempts to combine:</p>
+<ul>
+<li>ViT strength in global feature extraction</li>
+<li>Transformer strength in contextual feature refinement</li>
+<li>Capsule strength in class-wise structured representation</li>
+</ul>
+<h3 id="55-federated-learning-note">5.5 Federated Learning Note</h3><p>The notebook also contains a <code>federated_avg(models)</code> function. This demonstrates awareness of federated averaging concepts, but the deployed system currently performs <strong>centralized inference</strong>, not live multi-client federated training. Therefore:</p>
+<ul>
+<li>Federated averaging is part of the exploratory methodology in the notebook.</li>
+<li>It is not part of the runtime prediction path of the deployed web application.</li>
+</ul>
+<hr>
+<h2 id="6-implementation-details">6. Implementation Details</h2><h3 id="61-training-environment-from-the-notebook">6.1 Training Environment From the Notebook</h3><p>The notebook metadata indicates the following environment:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Notebook platform</td>
+<td>Kaggle</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>NVIDIA Tesla T4</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>Python 3.12</td>
+</tr>
+<tr>
+<td>Framework</td>
+<td>PyTorch</td>
+</tr>
+<tr>
+<td>Supporting libraries</td>
+<td>torchvision, timm, NumPy, Matplotlib, Seaborn, scikit-learn, tqdm</td>
+</tr>
+</tbody></table>
+<h3 id="62-deployed-application-stack">6.2 Deployed Application Stack</h3><p>The final working system is deployed as a multi-service application:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology Used</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Frontend</td>
+<td>React + Vite</td>
+</tr>
+<tr>
+<td>Backend API</td>
+<td>Node.js + Express</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>MongoDB + MongoDB Compass</td>
+</tr>
+<tr>
+<td>Session management</td>
+<td><code>express-session</code> + <code>connect-mongo</code></td>
+</tr>
+<tr>
+<td>ML inference API</td>
+<td>Flask</td>
+</tr>
+<tr>
+<td>Deep-learning framework</td>
+<td>PyTorch</td>
+</tr>
+<tr>
+<td>Image handling</td>
+<td>Pillow</td>
+</tr>
+</tbody></table>
+<h3 id="63-system-architecture">6.3 System Architecture</h3><p><img src="report-assets/system-architecture.png" alt="System architecture"></p>
+<p class="figure-caption">Figure 2. End-to-end system architecture of the deployed Crop Guard application.</p>
+<h3 id="64-hyperparameters-and-model-settings">6.4 Hyperparameters and Model Settings</h3><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Input size</td>
+<td align="right"><code>224 x 224</code></td>
+</tr>
+<tr>
+<td>Batch size</td>
+<td align="right">32</td>
+</tr>
+<tr>
+<td>Optimizer</td>
+<td align="right">Adam</td>
+</tr>
+<tr>
+<td>Learning rate</td>
+<td align="right"><code>1e-4</code></td>
+</tr>
+<tr>
+<td>Loss function</td>
+<td align="right">Cross-Entropy Loss</td>
+</tr>
+<tr>
+<td>Initial training epochs</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>Tracked fine-tuning epochs</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>ViT output dimension</td>
+<td align="right">768</td>
+</tr>
+<tr>
+<td>Transformer heads</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>Transformer encoder layers</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>Primary capsules</td>
+<td align="right">32</td>
+</tr>
+<tr>
+<td>Capsule dimension</td>
+<td align="right">8</td>
+</tr>
+<tr>
+<td>Output classes</td>
+<td align="right">38</td>
+</tr>
+<tr>
+<td>Top-k predictions returned</td>
+<td align="right">3</td>
+</tr>
+</tbody></table>
+<h3 id="65-saved-model-details">6.5 Saved Model Details</h3><p>The deployed model is loaded from:</p>
+<ul>
+<li><code>C:\Users\adars\Documents\DL\plant_disease_model.pth</code></li>
+</ul>
+<p>Measured deployment-related characteristics:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th align="right">Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Model file size</td>
+<td align="right"><code>388,479,985</code> bytes</td>
+</tr>
+<tr>
+<td>Approximate file size</td>
+<td align="right"><code>370.48 MiB</code></td>
+</tr>
+<tr>
+<td>Total parameters</td>
+<td align="right"><code>97,101,312</code></td>
+</tr>
+<tr>
+<td>Trainable parameters</td>
+<td align="right"><code>97,101,312</code></td>
+</tr>
+</tbody></table>
+<h3 id="66-authentication-and-data-storage">6.6 Authentication and Data Storage</h3><p>The deployed MERN application includes:</p>
+<ul>
+<li>Farmer registration page</li>
+<li>Farmer login page</li>
+<li>Session-based authentication</li>
+<li>Protected dashboard routes</li>
+<li>MongoDB storage for user accounts</li>
+<li>MongoDB storage for uploaded images and prediction history</li>
+</ul>
+<p>Each prediction record stores:</p>
+<ul>
+<li>user reference</li>
+<li>uploaded image buffer</li>
+<li>content type and file name</li>
+<li>crop name</li>
+<li>disease name</li>
+<li>confidence score</li>
+<li>top-3 predictions</li>
+<li>model name and model file</li>
+<li>inference time</li>
+<li>timestamp</li>
+</ul>
+<hr>
+<h2 id="7-results-and-evaluation">7. Results and Evaluation</h2><h3 id="71-training-results-from-notebook-execution">7.1 Training Results From Notebook Execution</h3><p>The notebook contains two consecutive training stages:</p>
+<ul>
+<li><strong>Stage 1:</strong> Initial 5-epoch training</li>
+<li><strong>Stage 2:</strong> Additional tracked fine-tuning for 5 more epochs</li>
+</ul>
+<h3 id="72-stage-1-results">7.2 Stage 1 Results</h3><table>
+<thead>
+<tr>
+<th align="right">Epoch</th>
+<th align="right">Train Accuracy (%)</th>
+<th align="right">Validation Accuracy (%)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="right">84.28</td>
+<td align="right">91.81</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">95.20</td>
+<td align="right">95.40</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">96.26</td>
+<td align="right">94.16</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">96.12</td>
+<td align="right">94.34</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">97.71</td>
+<td align="right">96.18</td>
+</tr>
+</tbody></table>
+<p><strong>Observation:</strong> The first stage shows rapid learning. Validation accuracy reached <strong>96.18%</strong> by epoch 5.</p>
+<h3 id="73-stage-2-results">7.3 Stage 2 Results</h3><table>
+<thead>
+<tr>
+<th align="right">Epoch</th>
+<th align="right">Train Accuracy (%)</th>
+<th align="right">Validation Accuracy (%)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="right">96.87</td>
+<td align="right">92.18</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">97.15</td>
+<td align="right">95.21</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">97.50</td>
+<td align="right">96.23</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">97.34</td>
+<td align="right">94.71</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">98.72</td>
+<td align="right">94.39</td>
+</tr>
+</tbody></table>
+<p><strong>Observation:</strong> The best tracked validation performance observed in the second stage was <strong>96.23%</strong> at epoch 3. However, validation accuracy dropped afterward while training accuracy continued to increase, suggesting <strong>overfitting</strong> during extended training.</p>
+<h3 id="74-training-graphs">7.4 Training Graphs</h3><p><img src="report-assets/accuracy-graph.png" alt="Notebook accuracy graph"></p>
+<p class="figure-caption">Figure 3. Accuracy graph exported from the notebook&#39;s tracked training cell.</p>
+<p><img src="report-assets/hybrid-training-progress.png" alt="Combined training progress"></p>
+<p class="figure-caption">Figure 4. Combined visualization of both training stages across notebook execution.</p>
+<h3 id="75-confusion-matrix-evaluation">7.5 Confusion Matrix Evaluation</h3><p>The notebook generated two confusion-matrix views:</p>
+<ul>
+<li>full normalized confusion matrix</li>
+<li>top-10 class confusion matrix for clearer class-level interpretation</li>
+</ul>
+<p><img src="report-assets/confusion-matrix-normalized.png" alt="Normalized confusion matrix"></p>
+<p class="figure-caption">Figure 5. Normalized confusion matrix generated from validation predictions.</p>
+<p><img src="report-assets/confusion-matrix-top10.png" alt="Top-10 confusion matrix"></p>
+<p class="figure-caption">Figure 6. Top-10 class confusion matrix for presentation-ready interpretation.</p>
+<h3 id="76-interpretation-of-confusion-matrix">7.6 Interpretation of Confusion Matrix</h3><p>The confusion matrices show a strong diagonal trend, which indicates that the model correctly classifies most validation samples into the correct class. While the notebook does not export per-class precision, recall, or F1-score values, the visual structure suggests:</p>
+<ul>
+<li>generally strong class separability</li>
+<li>good performance on major disease categories</li>
+<li>some expected confusion among visually similar disease classes</li>
+</ul>
+<h3 id="77-sample-prediction-in-the-notebook">7.7 Sample Prediction in the Notebook</h3><p>The notebook’s uploaded-image prediction cell produced the following result:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Notebook Output</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Plant</td>
+<td>Cherry (including sour)</td>
+</tr>
+<tr>
+<td>Condition</td>
+<td>Powdery mildew</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Disease Detected</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>99.90%</td>
+</tr>
+</tbody></table>
+<p><img src="report-assets/notebook-prediction-visual.png" alt="Notebook sample prediction"></p>
+<p class="figure-caption">Figure 7. Sample notebook prediction result for the uploaded leaf image.</p>
+<h3 id="78-deployed-web-app-prediction-result">7.8 Deployed Web-App Prediction Result</h3><p>The same exported sample leaf image was used in the deployed web application. The live system predicted:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Deployed Web Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Crop</td>
+<td>Cherry (including sour)</td>
+</tr>
+<tr>
+<td>Disease</td>
+<td>Cherry (including sour) - Powdery mildew</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>99.81%</td>
+</tr>
+<tr>
+<td>Top-2 alternative labels</td>
+<td>Tomato - Leaf Mold, Tomato - Septoria leaf spot</td>
+</tr>
+</tbody></table>
+<p>This close match between notebook output and deployed output confirms that the saved model integration is working correctly.</p>
+<p><img src="report-assets/sample-inference-top3.png" alt="Top-3 prediction chart"></p>
+<p class="figure-caption">Figure 8. Confidence distribution for the top-3 classes predicted by the deployed model on the sample leaf image.</p>
+<h3 id="79-inference-runtime">7.9 Inference Runtime</h3><p>The project was evaluated in two practical ways:</p>
+<table>
+<thead>
+<tr>
+<th>Runtime Observation</th>
+<th align="right">Measured Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>End-to-end web request captured in UI</td>
+<td align="right"><code>2012.87 ms</code></td>
+</tr>
+<tr>
+<td>Warmed ML API average across 3 direct runs</td>
+<td align="right"><code>304.18 ms</code></td>
+</tr>
+<tr>
+<td>Warmed ML API run 1</td>
+<td align="right"><code>449.36 ms</code></td>
+</tr>
+<tr>
+<td>Warmed ML API run 2</td>
+<td align="right"><code>232.67 ms</code></td>
+</tr>
+<tr>
+<td>Warmed ML API run 3</td>
+<td align="right"><code>230.51 ms</code></td>
+</tr>
+</tbody></table>
+<p><strong>Interpretation:</strong> The first end-to-end call is slower because it includes service overhead and early model execution cost. After warmup, the ML API responds much faster.</p>
+<h3 id="710-key-findings-from-evaluation">7.10 Key Findings From Evaluation</h3><ul>
+<li>The model achieved <strong>high validation accuracy</strong>, peaking at <strong>96.23%</strong>.</li>
+<li>The deployed system reproduced the notebook prediction correctly.</li>
+<li>The hybrid model showed excellent confidence on the sample leaf (<code>99.81%</code> in the deployed app).</li>
+<li>Extended fine-tuning after the best validation point led to mild overfitting.</li>
+<li>The deployed system is practically usable, with warmed inference time around a few hundred milliseconds.</li>
+</ul>
+<hr>
+<h2 id="8-comparative-analysis">8. Comparative Analysis</h2><p>The report guidelines require comparison between two algorithms. In this project, the two central algorithms are <strong>Vision Transformer</strong> and <strong>Capsule Network</strong>. The project’s final model combines both rather than using them as isolated standalone deployed models.</p>
+<h3 id="81-comparison-between-vit-and-capsule-network">8.1 Comparison Between ViT and Capsule Network</h3><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Vision Transformer (ViT)</th>
+<th>Capsule Network (CapsNet)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Main role in this project</td>
+<td>Global feature extraction</td>
+<td>Structured class representation and final classification</td>
+</tr>
+<tr>
+<td>Input handled</td>
+<td>Image patches / visual token representation</td>
+<td>Learned feature vectors from earlier layers</td>
+</tr>
+<tr>
+<td>Main strength</td>
+<td>Captures long-range dependencies and whole-image context</td>
+<td>Preserves richer part-whole relationships</td>
+</tr>
+<tr>
+<td>Weakness</td>
+<td>Can require high-quality features and strong training stability</td>
+<td>More complex routing-like behavior and higher design complexity</td>
+</tr>
+<tr>
+<td>Suitability for leaf disease analysis</td>
+<td>Strong for texture, color, and distributed lesion patterns</td>
+<td>Useful for class-level structural discrimination</td>
+</tr>
+<tr>
+<td>Position in final pipeline</td>
+<td>First major module</td>
+<td>Final classifier stage</td>
+</tr>
+</tbody></table>
+<h3 id="82-why-the-hybrid-model-was-chosen">8.2 Why the Hybrid Model Was Chosen</h3><p>The project does not rely on ViT alone or CapsNet alone. Instead, it combines the strengths of both:</p>
+<ul>
+<li>ViT extracts global disease patterns from the full leaf.</li>
+<li>The custom transformer refines those features.</li>
+<li>The capsule network converts refined features into class-specific disease evidence.</li>
+</ul>
+<h3 id="83-practical-comparative-insight">8.3 Practical Comparative Insight</h3><p>From the notebook behavior and deployment outcome, the hybrid design offers a useful balance:</p>
+<ul>
+<li>The transformer side provides strong feature quality.</li>
+<li>The capsule side provides sharper final class discrimination.</li>
+<li>The final model performs well enough for practical web deployment and presentation use.</li>
+</ul>
+<h3 id="84-limitation-of-the-comparison">8.4 Limitation of the Comparison</h3><p>The provided notebook does <strong>not</strong> save separate standalone benchmark results for:</p>
+<ul>
+<li>pure ViT-only classifier</li>
+<li>pure CapsNet-only classifier</li>
+</ul>
+<p>Therefore, the comparison in this report is based on:</p>
+<ul>
+<li>the role of each algorithm in the final architecture</li>
+<li>the observed performance of the combined hybrid system</li>
+<li>architectural reasoning supported by literature</li>
+</ul>
+<p>This is the most academically honest interpretation of the supplied deep-learning file.</p>
+<hr>
+<h2 id="9-application-snapshots">9. Application Snapshots</h2><p>The following screenshots were captured from the running deployed system.</p>
+<h3 id="91-farmer-registration-page">9.1 Farmer Registration Page</h3><p><img src="report-assets/screenshots/01-register-page.png" alt="Register page"></p>
+<p class="figure-caption">Figure 9. Farmer registration interface with light/dark/system theme toggle.</p>
+<h3 id="92-farmer-login-page">9.2 Farmer Login Page</h3><p><img src="report-assets/screenshots/02-login-page.png" alt="Login page"></p>
+<p class="figure-caption">Figure 10. Login page for registered farmers.</p>
+<h3 id="93-dashboard-page">9.3 Dashboard Page</h3><p><img src="report-assets/screenshots/03-dashboard-page.png" alt="Dashboard page"></p>
+<p class="figure-caption">Figure 11. Dashboard showing account information, model details, latest prediction, and stored statistics.</p>
+<h3 id="94-model-information-page">9.4 Model Information Page</h3><p><img src="report-assets/screenshots/04-model-page.png" alt="Model page"></p>
+<p class="figure-caption">Figure 12. Model page displaying model metadata and architecture images used for explanation and presentation.</p>
+<h3 id="95-prediction-result-page">9.5 Prediction Result Page</h3><p><img src="report-assets/screenshots/05-prediction-result-page.png" alt="Prediction page"></p>
+<p class="figure-caption">Figure 13. Live prediction page showing uploaded leaf image, predicted disease, confidence, inference time, and top-3 classes.</p>
+<h3 id="96-prediction-history-page">9.6 Prediction History Page</h3><p><img src="report-assets/screenshots/06-history-page.png" alt="History page"></p>
+<p class="figure-caption">Figure 14. MongoDB-backed prediction history page with stored images and results.</p>
+<hr>
+<h2 id="10-conclusion">10. Conclusion</h2><p>This project successfully demonstrates a complete deep-learning-to-web deployment pipeline for plant disease detection. The notebook <code>newcrops_withPred.ipynb</code> provides a hybrid model that combines a Vision Transformer backbone, a custom transformer encoder, and a capsule-based classifier. The model achieved strong validation performance during training, with a best tracked validation accuracy of <strong>96.23%</strong>.</p>
+<p>The saved model was integrated into a real MERN-based application with authentication, MongoDB storage, and Flask inference. The deployed system produced a correct real prediction for the test leaf image and closely matched the notebook’s original output. From an academic and practical perspective, the project satisfies both machine-learning and software-integration goals:</p>
+<ul>
+<li>real deep-learning inference</li>
+<li>real database-backed prediction storage</li>
+<li>real farmer login and session handling</li>
+<li>clear and presentable architecture for viva and demonstration</li>
+</ul>
+<p>Overall, the project shows that hybrid transformer-capsule models can be effectively applied to agricultural disease detection and deployed as a usable decision-support tool.</p>
+<hr>
+<h2 id="11-future-work">11. Future Work</h2><p>The project can be improved further in the following ways:</p>
+<ul>
+<li>Add image normalization and data augmentation to improve robustness.</li>
+<li>Use the dedicated training and validation folders from the full PlantVillage structure instead of dynamically selecting the <code>val</code> directory.</li>
+<li>Save the <strong>best validation checkpoint</strong> automatically instead of the final epoch checkpoint.</li>
+<li>Add early stopping to reduce overfitting in extended training.</li>
+<li>Compute precision, recall, F1-score, and ROC-style analysis where applicable.</li>
+<li>Benchmark the hybrid model against standalone CNN, ViT-only, and CapsNet-only baselines.</li>
+<li>Add explainability methods such as Grad-CAM or attention visualization.</li>
+<li>Extend the system to support multilingual farmer guidance and treatment recommendations.</li>
+<li>Implement real federated training rounds if distributed privacy-preserving experiments are required later.</li>
+<li>Optimize the model for lighter edge deployment on mobile devices.</li>
+</ul>
+<hr>
+<h2 id="12-references">12. References</h2><p>Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., Dehghani, M., Minderer, M., Heigold, G., Gelly, S., Uszkoreit, J., &amp; Houlsby, N. (2021). <em>An image is worth 16x16 words: Transformers for image recognition at scale</em>. <em>International Conference on Learning Representations</em>. <a href="https://arxiv.org/abs/2010.11929">https://arxiv.org/abs/2010.11929</a></p>
+<p>Hughes, D. P., &amp; Salathé, M. (2015). <em>An open access repository of images on plant health to enable the development of mobile disease diagnostics</em>. arXiv. <a href="https://arxiv.org/abs/1511.08060">https://arxiv.org/abs/1511.08060</a></p>
+<p>McMahan, B., Moore, E., Ramage, D., Hampson, S., &amp; Arcas, B. A. y. (2017). <em>Communication-efficient learning of deep networks from decentralized data</em>. <em>Proceedings of the 20th International Conference on Artificial Intelligence and Statistics, 54</em>, 1273-1282. <a href="https://proceedings.mlr.press/v54/mcmahan17a.html">https://proceedings.mlr.press/v54/mcmahan17a.html</a></p>
+<p>MongoDB, Inc. (n.d.). <em>MongoDB Compass documentation</em>. <a href="https://www.mongodb.com/docs/compass/">https://www.mongodb.com/docs/compass/</a></p>
+<p>Pallets. (n.d.). <em>Flask documentation</em>. <a href="https://flask.palletsprojects.com/en/stable/">https://flask.palletsprojects.com/en/stable/</a></p>
+<p>PyTorch Contributors. (n.d.). <em>PyTorch documentation</em>. <a href="https://docs.pytorch.org/docs/stable/index.html">https://docs.pytorch.org/docs/stable/index.html</a></p>
+<p>Sabour, S., Frosst, N., &amp; Hinton, G. E. (2017). <em>Dynamic routing between capsules</em>. <em>Advances in Neural Information Processing Systems, 30</em>. <a href="https://arxiv.org/abs/1710.09829">https://arxiv.org/abs/1710.09829</a></p>
+<p>Singh, M. (n.d.). <em>PlantVillage</em> [Data set]. Kaggle. <a href="https://www.kaggle.com/datasets/mohitsingh1804/plantvillage">https://www.kaggle.com/datasets/mohitsingh1804/plantvillage</a></p>
+<p>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., &amp; Polosukhin, I. (2017). <em>Attention is all you need</em>. <em>Advances in Neural Information Processing Systems, 30</em>. <a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a></p>
+<p>Wightman, R. (n.d.). <em>timm: PyTorch image models</em> [Computer software]. GitHub. <a href="https://github.com/huggingface/pytorch-image-models">https://github.com/huggingface/pytorch-image-models</a></p>
+<hr>
+<h2 id="13-report-notes">13. Report Notes</h2><ul>
+<li>This report is based directly on the provided notebook execution, saved model, and the deployed local application.</li>
+<li>Student identification details were not available in the workspace, so placeholders were inserted on the title page.</li>
+<li>All screenshots and generated figures are stored locally inside the <code>report-assets</code> folder for easy reuse in presentation slides or PDF export.</li>
+</ul>
+
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+
+> crop-guard-ai@0.0.0 start
+> node server/server.js
+
+
+Crop Guard app is running.
+Web App: http://127.0.0.1:5000
+API Health: http://127.0.0.1:5000/api/health
+Model Info: http://127.0.0.1:5000/api/model-info
+
